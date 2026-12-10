@@ -406,6 +406,21 @@ html.v-step-paged[data-slide-layout] .v-page:has(>.v-marquee){padding-bottom:84p
 html.v-step-paged[data-slide-layout="wide"] .v-page .v-memory-stage{height:410px;min-height:0;grid-template-rows:minmax(0,1fr)}
 html.v-step-paged[data-slide-layout="wide"] .v-page .v-chat-replay{height:100%;min-height:0}
 @media(max-width:680px){.v-step-paged .v-page>.v-marquee{height:32px;font-size:9px}html.v-step-paged[data-slide-layout] .v-page:has(>.v-marquee){padding-bottom:64px}.v-step-paged .v-receipt-body{grid-template-columns:minmax(0,1fr);gap:14px}.v-step-paged .v-chat-replay{height:320px}}
+
+/* Theme the SVG through CSS so an open constellation follows live theme changes.
+   Edge opacity and width remain controlled by the graph's focus interaction. */
+html[data-theme="night"] #starDialog .v-star-dialog-stage{background:#202638}
+html[data-theme="night"] #starGlow stop[offset="0"]{stop-color:#34374f}
+html[data-theme="night"] #starGlow stop[offset="1"]{stop-color:#202638}
+html[data-theme="night"] #starWorld ellipse{stroke:#8c7897}
+html[data-theme="night"] #starSvg .st-edge{stroke:#e5a8c4}
+html[data-theme="night"] #starSvg .st-node circle:nth-of-type(1){fill:#c993ba;fill-opacity:.14}
+html[data-theme="night"] #starSvg .st-node circle:nth-of-type(2){fill:#343b53;stroke:#e9b4cf}
+html[data-theme="night"] #starSvg .st-node text:first-of-type{fill:#ffe0ed}
+html[data-theme="night"] #starSvg .st-node text:nth-of-type(2){fill:#f5e5ed}
+html[data-theme="night"] #starSvg .st-node:is(.is-active,:hover,:focus-visible) circle:nth-of-type(2){fill:#79536f;stroke:#ffe0ed}
+html[data-theme="night"] #starSvg .st-node:focus-visible circle:nth-of-type(1){fill:#f0c5dc;fill-opacity:.35}
+html[data-theme="night"] #starNote{color:#d4c4ce}
 </style><style id="background-music-style">.v-music-toggle{flex-shrink:0}
 .v-music-toggle svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .v-music-toggle .v-music-slash{display:none}
