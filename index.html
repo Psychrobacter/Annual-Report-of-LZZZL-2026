@@ -469,9 +469,12 @@ html[data-theme="night"] #starNote{color:#d4c4ce}
 <style id="mobile-companion-fit-style">
 /* 同行页在常见手机宽度下并排展示两张卡，减少整体缩放。 */
 @media (min-width:360px) and (max-width:680px){
-  .v-step-paged .v-page .v-companion-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .v-step-paged .v-page .v-companion-layout{grid-template-columns:minmax(0,1fr);gap:10px}
   .v-step-paged .v-page .v-member-deck{min-height:290px;padding:18px 7px 30px}
-  .v-step-paged .v-page .v-member-card{max-width:none;padding:15px 10px 13px;transform:none}
+  .v-step-paged .v-page .v-member-card{width:calc(100% - 96px);max-width:340px;padding:15px 10px 13px;transform:rotate(-3deg)}
+  .v-step-paged .v-page .v-member-card:hover{transform:rotate(-3deg)}
+  .v-step-paged .v-page .v-member-card.is-mobile-shake{animation:v-member-tap .72s cubic-bezier(.2,.8,.3,1)}
+  @keyframes v-member-tap{0%{transform:rotate(-3deg)}20%{transform:rotate(0)}38%{transform:rotate(-1.5deg)}55%{transform:rotate(1deg)}73%{transform:rotate(-.8deg)}86%{transform:rotate(0)}100%{transform:rotate(-3deg)}}
   .v-step-paged .v-page .v-member-avatar{width:42px;height:42px;margin:12px 0 8px;font-size:18px}
   .v-step-paged .v-page .v-member-card h3{font-size:14px}
   .v-step-paged .v-page .v-member-card p{font-size:9px;line-height:1.55;margin-top:8px}
@@ -904,7 +907,7 @@ function changeMember(direction,focusDirection){
  if(focusDirection!==undefined)memberCarouselDeck.querySelector('[data-member-dir="'+focusDirection+'"]').focus({preventScroll:true});
  scheduleMemberCarousel();
 }
-memberCarouselDeck.addEventListener('click',event=>{const button=event.target.closest('[data-member-dir]');if(button)changeMember(Number(button.dataset.memberDir),button.dataset.memberDir);});
+memberCarouselDeck.addEventListener('click',event=>{const card=event.target.closest('.v-member-card');if(card&&matchMedia('(hover:none),(pointer:coarse)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){card.classList.remove('is-mobile-shake');void card.offsetWidth;card.classList.add('is-mobile-shake');card.addEventListener('animationend',()=>card.classList.remove('is-mobile-shake'),{once:true});setTimeout(()=>card.classList.remove('is-mobile-shake'),850);}const button=event.target.closest('[data-member-dir]');if(button)changeMember(Number(button.dataset.memberDir),button.dataset.memberDir);});
 for(const name of ['pointerenter','pointerdown','focusin'])memberCarouselDeck.addEventListener(name,stopMemberCarousel);
 for(const name of ['pointerleave','pointerup','pointercancel','focusout'])memberCarouselDeck.addEventListener(name,()=>queueMicrotask(scheduleMemberCarousel));
 document.addEventListener('travelpagestart',stopMemberCarousel);
@@ -968,7 +971,7 @@ if(!window.TravelPager&&!reduced&&'IntersectionObserver' in window){const io=new
   <button class="v-close" id="starClose" type="button" aria-label="关闭完整互动星图">×</button>
 </div>
 <div class="v-star-dialog-stage"><svg id="starSvg" viewBox="0 0 900 600" role="img" aria-label="连接度最高的三十位成员的互动关系"></svg></div>
-<p class="v-star-dialog-note" id="starNote">连接度最高的 30 人 · 线越粗互动越多 · 滚轮缩放 · 拖动平移 · 双击还原 · 点击节点查看详情</p>
+<p class="v-star-dialog-note" id="starNote">连接度最高的 30 人 · 线越粗互动越多 · 滚轮 / 双指缩放 · 拖动平移 · 双击还原 · 点击节点查看详情</p>
 </dialog>
 <script id="dock-hover-script">
 (() => {
@@ -1262,14 +1265,47 @@ if(!window.TravelPager&&!reduced&&'IntersectionObserver' in window){const io=new
     zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0016));
   }, { passive: false });
 
-  var drag = null;
+  var drag = null, touchPoints = new Map(), pinch = null;
+  function pinchMetrics() {
+    var points = Array.from(touchPoints.values());
+    if (points.length < 2) return null;
+    var dx = points[1].x - points[0].x, dy = points[1].y - points[0].y;
+    return {
+      distance: Math.max(1, Math.hypot(dx, dy)),
+      center: { x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2 }
+    };
+  }
   svg.addEventListener('pointerdown', function (e) {
     if (!world || e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId };
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    if (touchPoints.size >= 2) {
+      dragMoved = true;
+      drag = null;
+      pinch = pinchMetrics();
+      return;
+    }
     dragMoved = false;
+    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId };
   });
   svg.addEventListener('pointermove', function (e) {
-    if (!drag) return;
+    if (!touchPoints.has(e.pointerId)) return;
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touchPoints.size >= 2) {
+      var current = pinchMetrics();
+      if (!pinch) { pinch = current; dragMoved = true; return; }
+      var previousCenter = toSvg({ clientX: pinch.center.x, clientY: pinch.center.y });
+      var center = toSvg({ clientX: current.center.x, clientY: current.center.y });
+      zoomAt(center.x, center.y, current.distance / pinch.distance);
+      tx += center.x - previousCenter.x;
+      ty += center.y - previousCenter.y;
+      clampZoom();
+      applyZoom();
+      pinch = current;
+      dragMoved = true;
+      return;
+    }
+    if (!drag || drag.id !== e.pointerId) return;
     var m = svg.getScreenCTM();
     var u = (m && m.a) ? 1 / m.a : 1;
     var dx = (e.clientX - drag.x) * u;
@@ -1277,7 +1313,6 @@ if(!window.TravelPager&&!reduced&&'IntersectionObserver' in window){const io=new
     if (!dragMoved) {
       if (Math.abs(dx) * (m ? m.a : 1) < 3 && Math.abs(dy) * (m ? m.a : 1) < 3) return;
       dragMoved = true;
-      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     }
     tx = drag.tx + dx;
     ty = drag.ty + dy;
@@ -1285,9 +1320,21 @@ if(!window.TravelPager&&!reduced&&'IntersectionObserver' in window){const io=new
     applyZoom();
   });
   function endDrag(e) {
-    if (!drag) return;
-    drag = null;
+    if (!touchPoints.has(e.pointerId)) return;
+    touchPoints.delete(e.pointerId);
     try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (touchPoints.size >= 2) {
+      pinch = pinchMetrics();
+      drag = null;
+    } else if (touchPoints.size === 1) {
+      var remaining = Array.from(touchPoints.entries())[0];
+      drag = { x: remaining[1].x, y: remaining[1].y, tx: tx, ty: ty, id: remaining[0] };
+      pinch = null;
+      dragMoved = true;
+    } else {
+      drag = null;
+      pinch = null;
+    }
   }
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
@@ -1302,7 +1349,7 @@ if(!window.TravelPager&&!reduced&&'IntersectionObserver' in window){const io=new
   function openStar() {
     if (!built) build();
     if (active >= 0 && nodes[active]) say(nodes[active]);
-    else note.textContent = '连接度最高的 30 人 · 线越粗互动越多 · 滚轮缩放 · 拖动平移 · 双击还原 · 点击节点查看详情';
+    else note.textContent = '连接度最高的 30 人 · 线越粗互动越多 · 滚轮 / 双指缩放 · 拖动平移 · 双击还原 · 点击节点查看详情';
     dlg.showModal();
   }
 
