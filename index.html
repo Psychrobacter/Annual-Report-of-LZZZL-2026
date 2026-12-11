@@ -599,7 +599,8 @@ html[data-theme="night"] .v-medal-button.is-earned::before{opacity:0}
 .v-medal-notice-other{position:absolute;left:70px;right:0;top:130px;height:34px;display:flex;justify-content:flex-end;align-items:center;padding:0 22px;color:#808087;background:#fffffff0;mask-image:linear-gradient(90deg,transparent 0%,#0000001a 12%,#00000066 28%,#000000cc 42%,#000 55%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0000001a 12%,#00000066 28%,#000000cc 42%,#000 55%);font-size:18px;line-height:1;white-space:nowrap;box-shadow:0 8px 16px #100c102b;z-index:-1}
 .v-medal-notice-other strong{color:#259bb9;font-size:21px;font-weight:700;padding:0 3px}
 @media(max-width:700px){
- .v-medal-notice{height:124px;top:calc(86px + env(safe-area-inset-top,0px))}
+ .v-medal-notice{height:124px;top:calc(86px + env(safe-area-inset-top,0px));transform:translateX(calc(100% + 30px)) scale(.5);transform-origin:top right}
+ .v-medal-notice.is-visible{transform:translateX(0) scale(.5)}
  .v-medal-notice::before,.v-medal-notice::after{left:55px;right:0;top:23px;bottom:14px}
  .v-medal-notice-icon{left:0;top:5px;width:108px;height:108px}
  .v-medal-notice-copy{left:121px;right:16px;top:35px}
