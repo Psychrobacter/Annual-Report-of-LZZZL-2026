@@ -474,7 +474,7 @@ html[data-theme="night"] #starNote{color:#d4c4ce}
   .v-step-paged .v-page .v-member-card{width:calc(100% - 96px);max-width:340px;padding:15px 10px 13px;transform:rotate(-3deg)}
   .v-step-paged .v-page .v-member-card:hover{transform:rotate(-3deg)}
   .v-step-paged .v-page .v-member-card.is-mobile-shake{animation:v-member-tap .72s cubic-bezier(.2,.8,.3,1)}
-  @keyframes v-member-tap{0%{transform:rotate(-3deg)}20%{transform:rotate(0)}38%{transform:rotate(-1.5deg)}55%{transform:rotate(1deg)}73%{transform:rotate(-.8deg)}86%{transform:rotate(0)}100%{transform:rotate(-3deg)}}
+  @keyframes v-member-tap{0%{transform:rotate(-3deg)}42%{transform:rotate(0)}100%{transform:rotate(-3deg)}}
   .v-step-paged .v-page .v-member-avatar{width:42px;height:42px;margin:12px 0 8px;font-size:18px}
   .v-step-paged .v-page .v-member-card h3{font-size:14px}
   .v-step-paged .v-page .v-member-card p{font-size:9px;line-height:1.55;margin-top:8px}
@@ -495,6 +495,27 @@ html[data-theme="night"] #starNote{color:#d4c4ce}
   .v-step-paged .v-page .v-welcome-strip b{font-size:9px}
   .v-step-paged .v-page .v-welcome-strip p{font-size:7px}
   .v-step-paged .v-page .v-welcome-strip .v-text-button{font-size:7px;margin-left:28px}
+}
+</style>
+<style id="mobile-chronicle-balance-style">
+@media(max-width:680px){
+  .v-step-paged .v-page .v-chronicle-index{gap:15px 4px;padding-bottom:8px;margin-bottom:12px}
+  .v-step-paged .v-page .v-chronicle-date{gap:5px;padding:3px 0}
+  .v-step-paged .v-page .v-chronicle-dot{width:33px;height:33px;font-size:11px}
+  .v-step-paged .v-page .v-chronicle-date>time{font-size:13px}
+  .v-step-paged .v-page .v-chronicle-date>small{font-size:10px;line-height:1.5}
+  .v-step-paged .v-page .v-chronicle-calendar{gap:7px 13px;padding:11px 13px}
+  .v-step-paged .v-page .v-chronicle-calendar-paper{min-height:84px}
+  .v-step-paged .v-page .v-chronicle-story{padding:10px 14px 8px}
+  .v-step-paged .v-page .v-chronicle-story-top{margin-bottom:5px}
+  .v-step-paged .v-page .v-chronicle-story h3{font-size:19px;line-height:1.35;min-height:0}
+  .v-step-paged .v-page .v-chronicle-story #chronicleDescription{font-size:11px;line-height:1.62;min-height:0;margin-top:5px}
+  .v-step-paged .v-page .v-chronicle-facts{padding:7px 0 6px;margin-top:0}
+  .v-step-paged .v-page .v-chronicle-note{font-size:8.5px;line-height:1.5;min-height:0;margin-top:5px}
+  .v-step-paged .v-page .v-chronicle-story-bottom{gap:5px 10px;padding-top:4px}
+  .v-step-paged .v-page .v-chronicle-controls{gap:10px;margin-top:8px}
+  .v-step-paged .v-page .v-chronicle-facts b{font-size:27px}
+  .v-step-paged .v-page .v-chronicle-facts>div+div b{font-size:22px;line-height:1.5}
 }
 </style>
 </head>
