@@ -1,0 +1,1 @@
+try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme==='night'?'night':'day';}catch{}

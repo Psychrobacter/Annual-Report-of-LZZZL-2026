@@ -1,0 +1,1 @@
+.v-desktop-viewing-hint{display:none}@media(max-width:700px){.v-hero .v-desktop-viewing-hint{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:10.5px;line-height:1.8;color:#957a86}.v-desktop-viewing-hint svg{flex-shrink:0}html[data-theme="night"] .v-hero .v-desktop-viewing-hint{color:#c0a6b5}}

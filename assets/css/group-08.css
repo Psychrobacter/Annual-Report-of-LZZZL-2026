@@ -1,0 +1,7 @@
+.v-music-toggle{flex-shrink:0}
+.v-music-toggle svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.v-music-toggle .v-music-slash{display:none}
+.v-music-toggle[data-muted="true"] .v-music-waves{display:none}
+.v-music-toggle[data-muted="true"] .v-music-slash{display:block}
+.v-music-toggle[data-state="waiting"] .v-music-waves{opacity:.4}
+@media(max-width:380px){.v-nav{padding-inline:12px}.v-nav-tools{gap:6px}.v-nav-tools .v-icon-button{width:28px;height:28px}}

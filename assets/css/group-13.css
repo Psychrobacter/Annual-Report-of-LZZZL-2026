@@ -1,0 +1,52 @@
+
+/* Etched medal handbook: self-contained assets and reference composition. */
+#passportDialog{width:min(1180px,calc(100vw - 32px));max-width:calc(100vw - 24px);max-height:94dvh;overflow:auto;border-radius:14px;background:var(--paper);scrollbar-width:thin}
+#passportDialog .v-dialog-top{padding:12px 25px;position:sticky;top:0;z-index:5;background:var(--paper)}
+#passportDialog .v-passport-content{padding:23px 30px 22px}
+#passportDialog .v-crest-passport-heading{gap:18px;margin-bottom:16px}
+#passportDialog .v-crest-passport-heading>.v-crest-open{width:74px;flex:0 0 74px}
+#passportDialog .v-crest-passport-heading h2{font-size:clamp(22px,2.6vw,31px);margin-top:3px;line-height:1.45}
+#passportDialog .v-crest-passport-heading #passportDescription{font-size:12px;margin-top:6px}
+.v-medal-heading-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:13px;color:var(--muted);font-size:11px}
+.v-medal-reward{display:inline-flex;align-items:center;gap:8px;color:var(--rose);line-height:1.7}
+.v-medal-reward>span:first-child{font-size:18px;line-height:1}
+.v-medal-legend{display:flex;gap:14px;white-space:nowrap;font-size:10px}
+.v-medal-legend span{display:inline-flex;align-items:center;gap:6px}
+.v-medal-legend i{width:9px;height:10px;display:inline-block;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--rose)}
+.v-medal-legend .is-locked i{background:#625b54}
+.v-medal-stage{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 95% 68%,#e8b1b346,transparent 62%),radial-gradient(ellipse at 10% 10%,#f2e4b54d,transparent 65%),var(--surface);scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+#passportDialog #stampGrid{position:relative;display:block;aspect-ratio:810/430;min-width:640px;margin:0;isolation:isolate}
+#passportDialog #stampGrid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:#eedbc0;background-image:url("../media/c2847483f29dbff78fe8.png"),url("../media/c4c221754fc7b338976d.svg");background-size:160px 160px,100% 100%;background-repeat:repeat,no-repeat}
+.v-medal-button{position:absolute;display:block;padding:0;border:0;background:transparent;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:filter .25s;cursor:pointer;-webkit-user-select:none;user-select:none}
+.v-medal-button::before{content:"";position:absolute;inset:0;clip-path:inherit;background:#5d5750;opacity:.86;filter:blur(.4px);transition:opacity .4s;z-index:0}
+.v-medal-button .v-medal-art{display:block;width:100%;height:100%;object-fit:fill;position:relative;z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}
+.v-medal-button.is-earned::before{opacity:0}
+.v-medal-button.is-earned .v-medal-art{opacity:1}
+.v-medal-button:hover,.v-medal-button:focus-visible{filter:brightness(1.13);outline:0}
+.v-medal-button:focus-visible::after{content:"";position:absolute;inset:3px;clip-path:inherit;border:5px solid var(--gold);z-index:3;pointer-events:none}
+.v-medal-button.is-reward{cursor:default}
+.v-medal-board-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px;font-size:11px;line-height:1.8;color:var(--muted);min-height:20px}
+.v-medal-mobile-hint{display:none;white-space:nowrap;color:var(--rose)}
+#passportDialog .v-passport-bottom{margin-top:17px;padding-top:13px;gap:14px;flex-wrap:wrap}
+#passportDialog .v-passport-actions{display:flex;align-items:center;gap:23px}
+#passportDialog #passportProgress{font-size:12px;font-weight:650;color:var(--rose)}
+html[data-theme="night"] .v-medal-stage{background:radial-gradient(ellipse at 90% 70%,#a8678524,transparent 65%),var(--surface)}
+html[data-theme="night"] #passportDialog #stampGrid::before{opacity:.23;filter:saturate(.78)}
+html[data-theme="night"] .v-medal-button::before{background:#121723;opacity:.87}
+html[data-theme="night"] .v-medal-button.is-earned::before{opacity:0}
+@media(max-width:700px){
+ #passportDialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:94dvh}
+ #passportDialog .v-dialog-top{padding:10px 15px;font-size:8px;letter-spacing:1px}
+ #passportDialog .v-passport-content{padding:18px 15px}
+ #passportDialog .v-crest-passport-heading{gap:12px}
+ #passportDialog .v-crest-passport-heading>.v-crest-open{width:50px;flex-basis:50px}
+ #passportDialog .v-crest-passport-heading h2{font-size:22px}
+ #passportDialog .v-crest-passport-heading #passportDescription{font-size:11px}
+ .v-medal-heading-meta{align-items:flex-start;gap:8px;flex-direction:column}
+ .v-medal-legend{gap:14px}
+ .v-medal-mobile-hint{display:inline}
+ .v-medal-board-note{align-items:flex-start;font-size:10px}
+ #passportDialog .v-passport-bottom{align-items:flex-start;flex-direction:column;gap:5px}
+ #passportDialog .v-passport-actions{width:100%;justify-content:space-between;gap:15px}
+}
+@media(prefers-reduced-motion:reduce){.v-medal-button,.v-medal-button::before,.v-medal-button .v-medal-art{transition:none}}

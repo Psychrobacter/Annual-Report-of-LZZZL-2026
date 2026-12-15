@@ -1,0 +1,8 @@
+
+/* Restrict normal interaction with the licensed sheep artwork only. */
+[data-protected-art="pink-sheep"],[data-protected-art="pink-sheep"] *{
+ -webkit-user-select:none!important;user-select:none!important;
+ -webkit-touch-callout:none!important;-webkit-user-drag:none!important;
+}
+img[data-protected-art="pink-sheep"],[data-protected-art="pink-sheep"] img{pointer-events:none!important}
+@media print{[data-protected-art="pink-sheep"]{visibility:hidden!important}}

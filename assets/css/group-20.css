@@ -1,0 +1,17 @@
+
+#postcard .v-postcard-actions{flex-wrap:wrap;gap:12px 18px}
+html.v-long-report-open{overflow:hidden!important}
+#longReportDialog{width:min(960px,calc(100vw - 40px));height:min(90dvh,1000px);max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 24px 90px #211c354d;margin:auto}
+#longReportDialog::backdrop{background:#211c35bb;backdrop-filter:blur(7px)}
+.v-long-report-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+.v-long-report-toolbar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--paper);flex-shrink:0}
+.v-long-report-title{margin-right:auto;min-width:0}
+.v-long-report-title h2{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:19px;line-height:1.5;letter-spacing:0}
+.v-long-report-title p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6}
+.v-long-report-save{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--paper);padding:10px 15px;border-radius:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.v-long-report-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font-size:25px;line-height:1;flex-shrink:0}
+.v-long-report-viewport{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;background:#eaded7;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#longReportImage{display:block;width:100%;max-width:1080px;height:auto;margin:0 auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+#longReportStatus{padding:35px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:680px){#longReportDialog{width:calc(100vw - 16px);height:calc(100dvh - 28px);max-height:calc(100dvh - 28px);border-radius:9px}.v-long-report-toolbar{padding:12px 10px;gap:7px;flex-wrap:wrap}.v-long-report-title{flex:1 1 calc(100% - 48px);order:0}.v-long-report-title h2{font-size:17px}.v-long-report-title p{font-size:10px}.v-long-report-close{order:1;width:32px;height:32px}.v-long-report-save{order:2;font-size:12px;padding:8px 13px;margin-left:auto}}
+@media print{#viewLongReport,#longReportDialog{display:none!important}}

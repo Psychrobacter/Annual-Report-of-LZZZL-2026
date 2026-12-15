@@ -1,0 +1,13 @@
+
+/* 手机单页占满可视区，底部翻页栏浮在内容之上。 */
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+  .v-step-paged .v-page{padding:0;overflow:hidden}
+  html.v-step-paged[data-slide-layout="compact"] .v-page>section{
+    width:100vw;max-width:none;min-width:0;
+  }
+  .v-step-paged .v-page .v-section{
+    padding-left:max(12px,env(safe-area-inset-left));
+    padding-right:max(12px,env(safe-area-inset-right));
+  }
+  .v-step-paged .v-page-rail{display:none}
+}

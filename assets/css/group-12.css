@@ -1,0 +1,13 @@
+
+@media(max-width:680px){
+  .v-step-paged .v-page .v-welcome-strip{display:none}
+  .v-step-paged .v-page .v-member-deck{min-height:350px}
+  .v-step-paged .v-page .v-leaderboard{padding:15px 11px}
+  .v-step-paged .v-page .v-leaderboard .v-panel-title h3{font-size:15px}
+  .v-step-paged .v-page .v-leaderboard .v-board-tabs button{font-size:12px;padding:8px 0}
+  .v-step-paged .v-page .v-ranking li{font-size:12px;padding:11px 0}
+  .v-step-paged .v-page .v-rank-name{font-size:11px}
+  .v-step-paged .v-page .v-ranking li>span:last-child b{font-size:14px}
+  .v-step-paged .v-page .v-ranking li>span:last-child small{font-size:9px}
+  .v-step-paged .v-page .v-leaderboard .v-data-note{font-size:8px;line-height:1.55;margin-top:11px}
+}

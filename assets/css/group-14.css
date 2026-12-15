@@ -1,0 +1,27 @@
+/* Achievement notification, matching the approved dark banner preview. */
+.v-medal-notice{position:fixed;right:0;left:auto;top:calc(114px + env(safe-area-inset-top,0px));bottom:auto;width:min(480px,calc(100vw - 12px));height:150px;z-index:220;pointer-events:none;visibility:hidden;transform:translateX(calc(100% + 30px));transition:transform .42s cubic-bezier(.22,.75,.25,1),visibility 0s linear .42s;isolation:isolate}
+.v-medal-notice.is-visible{visibility:visible;transform:translateX(0);transition-delay:0s}
+.v-medal-notice::before{content:"";position:absolute;left:70px;right:0;top:26px;bottom:20px;background:radial-gradient(ellipse at 4% 50%,#8e53632c,transparent 40%),rgba(23,22,25,.94);border-top:1px solid #ecded046;border-right:1px solid #ecded02d;border-bottom:1px solid #ecded029;box-shadow:0 11px 28px #100c1080,0 0 11px #f7dfb821;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);z-index:-1}
+.v-medal-notice::after{content:"";position:absolute;left:70px;right:0;top:26px;bottom:20px;background:radial-gradient(circle at calc(100% - 2px) 1px,#fff5dc 0 1px,transparent 1.5px),radial-gradient(circle at calc(100% - 1px) calc(100% - 1px),#fff5dc 0 1px,transparent 1.5px),radial-gradient(circle at 95px 1px,#fff5dc9e 0 .6px,transparent 1px),radial-gradient(circle at 4px calc(100% - 2px),#fff5dcbd 0 1px,transparent 1.5px);z-index:2}
+.v-medal-notice-icon{position:absolute;left:12px;top:11px;width:128px;height:128px;object-fit:contain;filter:drop-shadow(4px 5px 5px #0009)}
+.v-medal-notice-copy{position:absolute;left:158px;right:22px;top:41px;text-align:left;line-height:1.4}
+.v-medal-notice-label{display:block;color:#dddbd7;font-size:19px;font-weight:400;letter-spacing:.3px}
+.v-medal-notice-name{display:block;margin-top:5px;color:#fff9ed;font-size:28px;font-weight:750;letter-spacing:.4px;overflow-wrap:anywhere;text-shadow:0 1px 2px #0005}
+.v-medal-notice.has-other-medals{height:184px}
+.v-medal-notice.has-other-medals::before,.v-medal-notice.has-other-medals::after{bottom:54px}
+.v-medal-notice-other{position:absolute;left:70px;right:0;top:130px;height:34px;display:flex;justify-content:flex-end;align-items:center;padding:0 22px;color:#808087;background:#fffffff0;mask-image:linear-gradient(90deg,transparent 0%,#0000001a 12%,#00000066 28%,#000000cc 42%,#000 55%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0000001a 12%,#00000066 28%,#000000cc 42%,#000 55%);font-size:18px;line-height:1;white-space:nowrap;box-shadow:0 8px 16px #100c102b;z-index:-1}
+.v-medal-notice-other strong{color:#259bb9;font-size:21px;font-weight:700;padding:0 3px}
+@media(max-width:700px){
+ .v-medal-notice{height:124px;top:calc(86px + env(safe-area-inset-top,0px));transform:translateX(calc(100% + 30px)) scale(.5);transform-origin:top right}
+ .v-medal-notice.is-visible{transform:translateX(0) scale(.5)}
+ .v-medal-notice::before,.v-medal-notice::after{left:55px;right:0;top:23px;bottom:14px}
+ .v-medal-notice-icon{left:0;top:5px;width:108px;height:108px}
+ .v-medal-notice-copy{left:121px;right:16px;top:35px}
+ .v-medal-notice-label{font-size:15px;letter-spacing:0}
+ .v-medal-notice-name{font-size:clamp(19px,5.4vw,25px);margin-top:5px;letter-spacing:0}
+ .v-medal-notice.has-other-medals{height:154px}
+ .v-medal-notice.has-other-medals::before,.v-medal-notice.has-other-medals::after{bottom:44px}
+ .v-medal-notice-other{left:55px;top:110px;height:30px;padding:0 16px;font-size:14px}
+ .v-medal-notice-other strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.v-medal-notice{transition:none}}

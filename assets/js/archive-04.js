@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-chart]').forEach(function(h){try{var f=window.__charts[h.dataset.chart];if(f)f(h);window.__installCross(h.querySelector('svg'));}catch(e){console.error('chart '+h.dataset.chart,e);}});

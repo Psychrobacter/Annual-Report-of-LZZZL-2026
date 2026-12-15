@@ -1,0 +1,52 @@
+/* Full-bleed scenery is independent of the scaled content. */
+.v-step-paged #checkInLabel{display:grid;place-items:center;box-sizing:border-box;width:180px;height:64px;line-height:1.2;border:2px solid transparent;padding:8px 4px}
+.v-step-paged #checkIn:not(.is-stamped) #checkInLabel{visibility:hidden}
+.v-step-paged #checkIn.is-stamped #checkInLabel{visibility:visible;border-color:var(--rose);border-radius:50%;color:var(--rose);font-size:18px}
+@media(max-width:680px){.v-step-paged #checkInLabel{width:160px;height:48px}.v-step-paged #checkIn.is-stamped #checkInLabel{font-size:14px;border-radius:50%;padding:4px}}
+.v-step-paged .v-page>.v-slide-backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden;pointer-events:none;display:block}
+html.v-step-paged[data-slide-layout] .v-page>.v-slide-backdrop{width:100%;height:100%;min-height:0;max-width:none}
+.v-step-paged .v-page[data-scenery]>section{position:relative;z-index:1;background:none!important;border-top:0}
+.v-step-paged .v-page[data-scenery="night"]>section::before{display:none}
+.v-step-paged .v-page[data-scenery]>section>.v-hero-sky,.v-step-paged .v-page[data-scenery]>section>.v-night-stars{display:none}
+.v-step-paged .v-page>.v-marquee{position:absolute;left:0;right:0;bottom:0;width:100%;max-width:none;height:44px;margin:0;padding:0;z-index:4;display:flex;align-items:center;font-size:11px}
+html.v-step-paged[data-slide-layout] .v-page:has(>.v-marquee){padding-bottom:84px}
+.v-spring-pending .v-big-number,.v-spring-pending .v-water,.v-spring-pending .v-pool-eyebrow,.v-spring-pending .v-pool-unit{opacity:0;visibility:hidden}
+.v-member-card p{white-space:normal}
+.v-step-paged .v-pool-eyebrow,.v-step-paged .v-pool-unit{display:block}
+.v-step-paged .v-slide-backdrop>.v-night-stars{display:block;opacity:.8;z-index:0}
+.v-step-paged .v-night-stars>.v-sky-star{position:absolute;color:#ecd7a6;font:20px/1 Georgia,serif;opacity:.7;text-shadow:0 0 8px #f4dfb24d;pointer-events:none}
+.v-step-paged .v-night-stars>.v-sky-star{animation:v-sky-shimmer 4.6s ease-in-out infinite;transform-origin:center}
+.v-step-paged .v-night-stars>.v-sky-star:nth-child(3n){animation-duration:5.8s;animation-delay:-1.8s}
+.v-step-paged .v-night-stars>.v-sky-star:nth-child(3n+1){animation-duration:3.9s;animation-delay:-2.7s}
+.v-step-paged .v-night-stars>.v-sky-star:nth-child(4n){animation-delay:-.8s}
+@keyframes v-sky-shimmer{0%,100%{opacity:.22;transform:scale(.78);text-shadow:0 0 2px #f4dfb222}50%{opacity:.95;transform:scale(1.18);text-shadow:0 0 12px #f4dfb2b3}}
+@media(prefers-reduced-motion:reduce){.v-step-paged .v-night-stars>.v-sky-star{animation:none;opacity:.7;transform:none}}
+.v-step-paged .v-word-receipt{width:100%;max-width:none}
+.v-step-paged .v-receipt-body{grid-template-columns:minmax(0,1fr) 240px;gap:24px}
+.v-step-paged .v-receipt-body>div{min-width:0}
+.v-step-paged .v-receipt-body p{white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.v-step-paged .v-chat-replay{height:420px;min-height:0!important;display:grid;grid-template-rows:44px minmax(0,1fr) 32px;overflow:hidden}
+.v-step-paged .v-chat-header{min-width:0;align-self:stretch}
+.v-step-paged .v-chat-lines{min-height:0!important;overflow-y:scroll;overflow-x:hidden;scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:var(--rose) transparent;overscroll-behavior:contain;scroll-behavior:auto;padding:14px 5px 14px 0;touch-action:pan-y}
+.v-step-paged .v-chat-lines::-webkit-scrollbar{width:5px}
+.v-step-paged .v-chat-lines::-webkit-scrollbar-thumb{background:var(--rose);border-radius:5px}
+.v-step-paged .v-chat-lines::-webkit-scrollbar-track{background:transparent}
+.v-step-paged .v-chat-lines:focus-visible{outline:1px solid var(--teal);outline-offset:-2px}
+html.v-step-paged[data-slide-layout="wide"] .v-page .v-memory-stage{height:410px;min-height:0;grid-template-rows:minmax(0,1fr)}
+html.v-step-paged[data-slide-layout="wide"] .v-page .v-chat-replay{height:100%;min-height:0}
+@media(max-width:680px){.v-step-paged .v-page>.v-marquee{height:32px;font-size:9px}html.v-step-paged[data-slide-layout] .v-page:has(>.v-marquee){padding-bottom:64px}.v-step-paged .v-receipt-body{grid-template-columns:minmax(0,1fr);gap:14px}.v-step-paged .v-chat-replay{height:320px}}
+
+/* Theme the SVG through CSS so an open constellation follows live theme changes.
+   Edge opacity and width remain controlled by the graph's focus interaction. */
+html[data-theme="night"] #starDialog .v-star-dialog-stage{background:#202638}
+html[data-theme="night"] #starGlow stop[offset="0"]{stop-color:#34374f}
+html[data-theme="night"] #starGlow stop[offset="1"]{stop-color:#202638}
+html[data-theme="night"] #starWorld ellipse{stroke:#8c7897}
+html[data-theme="night"] #starSvg .st-edge{stroke:#e5a8c4}
+html[data-theme="night"] #starSvg .st-node circle:nth-of-type(1){fill:#c993ba;fill-opacity:.14}
+html[data-theme="night"] #starSvg .st-node circle:nth-of-type(2){fill:#343b53;stroke:#e9b4cf}
+html[data-theme="night"] #starSvg .st-node text:first-of-type{fill:#ffe0ed}
+html[data-theme="night"] #starSvg .st-node text:nth-of-type(2){fill:#f5e5ed}
+html[data-theme="night"] #starSvg .st-node:is(.is-active,:hover,:focus-visible) circle:nth-of-type(2){fill:#79536f;stroke:#ffe0ed}
+html[data-theme="night"] #starSvg .st-node:focus-visible circle:nth-of-type(1){fill:#f0c5dc;fill-opacity:.35}
+html[data-theme="night"] #starNote{color:#d4c4ce}

@@ -1,0 +1,30 @@
+
+/* 同行页在常见手机宽度下并排展示两张卡，减少整体缩放。 */
+@media (min-width:360px) and (max-width:680px){
+  .v-step-paged .v-page .v-companion-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .v-step-paged .v-page .v-member-deck{min-height:290px;padding:18px 7px 30px}
+  .v-step-paged .v-page .v-member-card{width:calc(100% - 96px);max-width:340px;padding:15px 10px 13px;transform:rotate(-3deg)}
+  .v-step-paged .v-page .v-member-card:hover{transform:rotate(-3deg)}
+  .v-step-paged .v-page .v-member-card.is-mobile-shake{animation:v-member-tap .72s cubic-bezier(.2,.8,.3,1)}
+  @keyframes v-member-tap{0%{transform:rotate(-3deg)}42%{transform:rotate(0)}100%{transform:rotate(-3deg)}}
+  .v-step-paged .v-page .v-member-avatar{width:42px;height:42px;margin:12px 0 8px;font-size:18px}
+  .v-step-paged .v-page .v-member-card h3{font-size:14px}
+  .v-step-paged .v-page .v-member-card p{font-size:9px;line-height:1.55;margin-top:8px}
+  .v-step-paged .v-page .v-member-stats{margin-top:10px;padding-top:8px;font-size:8px}
+  .v-step-paged .v-page .v-member-stats b{font-size:15px}
+  .v-step-paged .v-page .v-member-controls button[data-member-dir="-1"]{left:1px}
+  .v-step-paged .v-page .v-member-controls button[data-member-dir="1"]{right:1px}
+  .v-step-paged .v-page .v-leaderboard{padding:12px 8px}
+  .v-step-paged .v-page .v-leaderboard .v-panel-title h3{font-size:13px}
+  .v-step-paged .v-page .v-leaderboard .v-board-tabs button{font-size:8px;padding:7px 0}
+  .v-step-paged .v-page .v-ranking li{font-size:8px;padding:8px 0}
+  .v-step-paged .v-page .v-rank-name{font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v-step-paged .v-page .v-ranking li>span:last-child b{font-size:10px}
+  .v-step-paged .v-page .v-ranking li>span:last-child small{font-size:6px}
+  .v-step-paged .v-page .v-leaderboard .v-data-note{font-size:7px;margin-top:9px}
+  .v-step-paged .v-page .v-welcome-strip{gap:8px;padding:10px;margin-top:10px}
+  .v-step-paged .v-page .v-welcome-star{font-size:21px}
+  .v-step-paged .v-page .v-welcome-strip b{font-size:9px}
+  .v-step-paged .v-page .v-welcome-strip p{font-size:7px}
+  .v-step-paged .v-page .v-welcome-strip .v-text-button{font-size:7px;margin-left:28px}
+}
