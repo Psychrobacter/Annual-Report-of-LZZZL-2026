@@ -1,0 +1,61 @@
+#home .v-hero-copy { position: relative; }
+#home .v-cover-poem {
+  position: absolute;
+  height: 99%;
+  top: 0;
+  right: 11%;
+  aspect-ratio: .198;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  pointer-events: none;
+  user-select: none;
+}
+.v-cover-poem > span {
+  position: relative;
+  height: 94%;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body:has(#terra-opening) .v-cover-poem,
+  .v-page.is-entering .v-cover-poem { opacity: 0; }
+  .v-cover-poem.is-writing > span { visibility: hidden; }
+  .v-cover-poem.is-writing > span > i {
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+    background: inherit;
+  }
+}
+.v-couplet-first {
+  aspect-ratio: 263 / 2783;
+  background-image: url('../images/poem-1.png');
+}
+.v-couplet-second {
+  align-self: flex-end;
+  aspect-ratio: 240 / 2862;
+  background-image: url('../images/poem-2.png');
+}
+html[data-theme="night"] .v-couplet-first { background-image: url('../images/poem-1-night.png'); }
+html[data-theme="night"] .v-couplet-second { background-image: url('../images/poem-2-night.png'); }
+html[data-slide-layout="compact"] #home .v-cover-poem { height: 89%; right: 5%; top: 3%; }
+@media (min-width:681px) and (max-width:1000px) {
+  html[data-slide-layout="compact"] #home .v-hero-inner { grid-template-columns: 55% 45%; }
+  html[data-slide-layout="compact"] #home .v-cover-poem { height: 84%; top: 4%; right: 7%; }
+  html[data-slide-layout="compact"] #home h1 { font-size: min(5.6vw, 50px); }
+  html[data-slide-layout="compact"] #home .v-script { font-size: min(5vw, 46px); }
+  html[data-slide-layout="compact"] #home .v-sheep-button { width: 110%; left: -4%; }
+}
+@media (max-width:700px) {
+  html[data-slide-layout="compact"] #home .v-cover-poem { height: calc(100% - 102px); top: 1%; right: 5%; }
+}
+@media (max-width:680px) {
+  .v-page:has(#home) .v-spark-a { top: 2%; right: 4%; font-size: 19px; }
+}
+@media (max-width:370px) {
+  html[data-slide-layout="compact"] #home .v-cover-poem { height: 74%; top: 3%; right: 0; }
+  #home h1 { font-size: 11.2vw; }
+  #home .v-script { font-size: 9.5vw; }
+}

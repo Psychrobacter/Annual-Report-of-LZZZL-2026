@@ -16,6 +16,7 @@
   window.removeEventListener('load',start);window.removeEventListener('pagehide',finish);
   window.removeEventListener('resize',resize);reducedMotion.removeEventListener('change',finish);
   const restoreFocus=opening.contains(document.activeElement);opening.remove();document.getElementById('terra-opening-style')?.remove();
+  document.dispatchEvent(new Event('terra-opening-end'));
   if(restoreFocus){const target=document.querySelector('main')||document.body;const tab=target.getAttribute('tabindex');target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(tab==null)target.removeAttribute('tabindex');else target.setAttribute('tabindex',tab);}
  }
  function drawPull(progress){
@@ -59,4 +60,55 @@
  // A failed image/load must never leave the report covered.
  timer=setTimeout(finish,12000);
  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+})();
+(function installCoverPoem(){
+ const poem=document.querySelector('#home .v-cover-poem');
+ if(!poem||!Element.prototype.animate)return;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('travelpagechange',event=>{
+  if(event.detail.id==='home')revealPoem();
+ });
+ // The first page is already selected when this script runs.
+ if(document.getElementById('terra-opening'))document.addEventListener('terra-opening-end',revealPoem,{once:true});
+ else revealPoem();
+ function revealPoem(){
+  if(reducedMotion.matches||window.TravelPager?.index>0||window.TravelPager?.busy||
+     document.getElementById('terra-opening')||poem.classList.contains('is-writing'))return;
+  // Cut in the transparent gaps of each brushwork PNG, in original pixel rows.
+  const breaks=[
+   [0,236,416,552,726,945,1135,1394,1550,1734,1969,2224,2407,2584,2783],
+   [0,199,362,608,789,983,1119,1356,1672,1828,2022,2229,2464,2674,2862]
+  ];
+  const letters=[],effects=[];
+  let settled=false;
+  function settle(){
+   if(settled)return;
+   settled=true;
+   document.removeEventListener('travelpagestart',settle);
+   reducedMotion.removeEventListener('change',settle);
+   poem.classList.remove('is-writing');
+   for(const effect of effects)effect.cancel();
+   for(const letter of letters)letter.remove();
+  }
+  try{
+   poem.classList.add('is-writing');
+   [...poem.children].forEach((column,c)=>{
+    const rows=breaks[c],height=rows.at(-1);
+    for(let i=0;i<rows.length-1;i++){
+     const letter=document.createElement('i');
+     letter.style.clipPath='inset('+100*rows[i]/height+'% 0 '+100*(height-rows[i+1])/height+'% 0)';
+     column.append(letter);
+     const delay=letters.length*100+c*180;
+     letters.push(letter);
+     effects.push(letter.animate([
+      {opacity:0,transform:'translate('+(i%2?'-9%':'9%')+',-4%)'},
+      {opacity:1,transform:'translate(0,0)'}
+     ],{duration:520,delay,easing:'cubic-bezier(.22,.7,.26,1)',fill:'backwards'}));
+    }
+   });
+   document.addEventListener('travelpagestart',settle);
+   reducedMotion.addEventListener('change',settle);
+   Promise.allSettled(effects.map(effect=>effect.finished)).then(settle);
+  }catch{settle();}
+ }
 })();
